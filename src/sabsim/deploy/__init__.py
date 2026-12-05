@@ -42,6 +42,13 @@ from sabsim.deploy.prepare import (
     SubmissionEntry,
     prepare,
     render_job_script,
+    submission_entries,
+)
+from sabsim.deploy.submit import Submission, SubmitError, submit
+from sabsim.deploy.check_environment import Finding, check_environment
+from sabsim.deploy.library_files import (
+    LIBRARY_ARRAYS_FILE,
+    LIBRARY_MANIFEST_FILE,
 )
 
 __all__ = [
@@ -69,4 +76,12 @@ __all__ = [
     "SubmissionEntry",
     "prepare",
     "render_job_script",
+    "submission_entries",
+    "Submission",
+    "SubmitError",
+    "submit",
+    "Finding",
+    "check_environment",
+    "LIBRARY_ARRAYS_FILE",
+    "LIBRARY_MANIFEST_FILE",
 ]
