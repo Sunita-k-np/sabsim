@@ -90,7 +90,14 @@ class RunControl:
     (§5.5); ``checkpoint_cadence`` is resume bookkeeping (§13).
     """
 
-    max_chunks: int = 500
+    # The pull's longest run, in chunks of numerical.control_interval
+    # (1 ps): 150 ps. The box headroom is rate x this time + 10 Å
+    # (pull_headroom_commands), so it sets the pull cell's height. Was
+    # 500 (a round mock-era default), which gave 110/260/510 Å of vacuum
+    # at 20/50/100 m/s although Si/Si separated after 11-13 Å of travel
+    # (run 17943673); 150 ps still allows 30 Å at 20 m/s (DESIGN §5.6).
+    # Rungs slower than ~10 m/s would need a larger value.
+    max_chunks: int = 150
     separation_cutoff: float = 6.0     # Å, the §4.6 potential cutoff
     density_bin_width: float = 1.0     # Å, dividing-surface profile bin
     # The distance within which two atoms count as still JOINED, which

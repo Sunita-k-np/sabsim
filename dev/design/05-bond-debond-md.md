@@ -430,6 +430,17 @@ drives to ~0 with a sub-0.3% box change, the relaxed cell staying
 ordered. The z-boundary is non-periodic, with vacuum sized for the full
 pull distance plus margin.
 
+**The pull's time budget is 150 ps (2026-12-05).** The headroom is the
+rate times the pull's longest run plus a 10 Å margin. That run was 500
+chunks of 1 ps, a round default from before any real pull, so the
+vacuum grew to 110, 260 and 510 Å at 20, 50 and 100 m/s, although the
+Si/Si demo separated after 11–13 Å of grip travel at every rung (run
+17943673). At 150 ps the grip may still travel 30 Å at 20 m/s, about
+2.5 times the observed separation travel, and the pull cells become
+140, 185 and 260 Å tall instead of 210, 360 and 610 Å. A rung slower
+than about 10 m/s would not separate within 150 ps and would be
+reported incomplete; such a ladder needs a larger budget.
+
 Two things are then gates rather than warnings. **Atom count is
 conserved**: a non-periodic boundary silently deletes any atom that
 leaves the box, so a lost atom invalidates the run. And **the trajectory

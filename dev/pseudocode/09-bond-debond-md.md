@@ -321,6 +321,23 @@ function pull_at_rate(driver, reference, rate, pair_specification):
                                 rate, pair_specification)        # §9.6
 ```
 
+**The pull's time budget sizes the box (`DESIGN.md` §5.6, 2026-12-05).**
+A fresh rung grows the box upward before the zones are carved, so the
+driven grip can never carry atoms out through the non-periodic top:
+
+```
+travel_time = control.max_chunks * chunk_steps * timestep   # 150 ps
+headroom    = speed(rate) * travel_time + margin            # margin 10 Å
+change_box z: zhi -> zhi + headroom
+```
+
+`max_chunks` is a `RunControl` field (150; was 500), engineering rather
+than a `NumericalKnobs` field. It is read in two places in `driver/
+press_pull.py` that must agree: `begin_or_resume_pull` (fresh branch,
+sizes the headroom through `pull_headroom_commands`) and `pull_at_rate`
+(the loop's absolute-step ceiling, §13.5). A resume restores the grown
+box and never re-grows it.
+
 **Whether the archive is written is a choice of the invocation, not
 of the project (`pipeline/run_options.py`).** "A person keeping the
 movie" above is decided on the command line: `sabsim run` takes

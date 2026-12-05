@@ -344,6 +344,29 @@ def _crafted_checkpoint(checkpoint_dir: str, stored_hash: str) -> None:
     write_checkpoint(writer_engine, seed_ledger, checkpoint_dir)
 
 
+def _grown_headroom(rate):
+    """The Å a fresh pull adds above the box at ``rate`` (from change_box)."""
+    engine = MockEngine(positions=[_frame(12.0)])
+    begin_or_resume_pull(
+        engine, _fake_built(), _member(), _MODEL, "ref.data", rate, 1,
+        RegionGeometry(), RunControl(), None, None, None)
+    grow = next(line for line in engine.received_commands
+                if line.startswith("change_box") and "zhi+" in line)
+    return float(grow.split("zhi+")[1].split(")")[0])
+
+
+def test_default_pull_budget_is_150_ps():
+    """The default pull may run 150 one-ps chunks (DESIGN §5.6).
+
+    The headroom is rate x 150 ps + 10 Å: 40 Å at 20 m/s (0.2 Å/ps) and
+    160 Å at 100 m/s, not the 110 and 510 Å the old 500 ps budget gave.
+    20 m/s still leaves 30 Å of travel, about 2.5x the Si/Si separation.
+    """
+    assert RunControl().max_chunks == 150
+    assert _grown_headroom(Quantity(20.0, "m/s")) == pytest.approx(40.0)
+    assert _grown_headroom(Quantity(100.0, "m/s")) == pytest.approx(160.0)
+
+
 def test_a_fresh_pull_reads_data_and_seeds_an_empty_ledger():
     """With no checkpoint on disk the pull begins normally (§13.3)."""
     engine = MockEngine(positions=[_frame(12.0)])
